@@ -4,11 +4,11 @@
 (function () {
   'use strict';
 
-  var URL_NUBE = 'https://iqzmpsaviqpolgbrmxqt.supabase.co';
-  var LLAVE_PUBLICA = 'sb_publishable_49rhAjxHaRMG0e2ow_mAbQ_dn7cuM1J';
+  const URL_NUBE = 'https://iqzmpsaviqpolgbrmxqt.supabase.co';
+  const LLAVE_PUBLICA = 'sb_publishable_49rhAjxHaRMG0e2ow_mAbQ_dn7cuM1J';
 
-  var correo = '';
-  var token = null;
+  let correo = '';
+  let token = null;
 
   function $(id) { return document.getElementById(id); }
   function mostrar(id) {
@@ -17,15 +17,15 @@
     });
   }
   function mensaje(texto, esError) {
-    var m = $('mensaje');
+    const m = $('mensaje');
     m.textContent = texto || '';
     m.className = esError ? 'error' : '';
   }
   function ocupado(boton, si) { boton.disabled = si; }
 
   function pedir(ruta, cuerpo, cabeceras) {
-    var h = { 'Content-Type': 'application/json', apikey: LLAVE_PUBLICA };
-    for (var k in cabeceras || {}) h[k] = cabeceras[k];
+    const h = { 'Content-Type': 'application/json', apikey: LLAVE_PUBLICA };
+    for (const k in cabeceras || {}) h[k] = cabeceras[k];
     return fetch(URL_NUBE + ruta, {
       method: 'POST',
       headers: h,
@@ -41,7 +41,7 @@
   }
 
   $('enviar').addEventListener('click', function () {
-    var c = $('correo').value.trim().toLowerCase();
+    const c = $('correo').value.trim().toLowerCase();
     if (!correoValido(c)) return mensaje('Ese correo no parece válido.', true);
     correo = c;
     mensaje('Enviando…');
@@ -66,7 +66,7 @@
   });
 
   $('verificar').addEventListener('click', function () {
-    var codigo = $('codigo').value.replace(/\D/g, '');
+    const codigo = $('codigo').value.replace(/\D/g, '');
     if (codigo.length < 6 || codigo.length > 10) return mensaje('El código tiene 6 números.', true);
     mensaje('Comprobando…');
     ocupado($('verificar'), true);
